@@ -32,4 +32,3 @@ jobs:
           --verify-tag
           --title "SofaPilot $GITHUB_REF_NAME"
           --notes-file docs/releases/v0.1.0.md
-

@@ -44,4 +44,3 @@ Commit a changed lockfile only when `pyproject.toml` intentionally changed. Netw
 ## A test finds a route you believe is unsafe
 
 Save the scenario and generated JSON report. Check every unit, obstacle rectangle, clearance, and the two-dimensional assumptions first. Then add the smallest failing regression test around the specific transition. Do not hide the case behind a default or special-case fallback.
-

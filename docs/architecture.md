@@ -35,4 +35,3 @@ Motion ordering, heap tie-breaking, JSON key ordering, and numeric rounding are 
 ## Extension boundary
 
 Arbitrary polygons or continuous planning should implement a new geometry/search pair behind the typed `Scenario` and `SolveResult` concepts. Do not quietly reinterpret v0.1 rectangles or change the meaning of `no_path`; use a new scenario/report schema version when compatibility requires it.
-

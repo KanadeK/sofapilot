@@ -55,4 +55,3 @@ uv run python scripts/check.py
 该命令依次检查锁文件、格式、静态规则、严格类型、分支覆盖率、三类实例、wheel/sdist 构建、全新环境安装、入口命令和安装后真实求解。任何步骤失败都会立即停止并显示原始错误；对应修复命令见[故障排查文档](docs/troubleshooting.md)。
 
 项目采用 MIT 许可证。英文主页见 [README.md](README.md)。
-

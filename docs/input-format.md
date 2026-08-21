@@ -39,4 +39,3 @@ JSON reports use `schema_version: "1.0"` and contain the normalized scenario plu
 - `path`: ordered poses from start to goal.
 
 Unknown extra input fields are currently ignored. Do not use them to carry behavior: only documented fields are part of the v0.1 contract.
-

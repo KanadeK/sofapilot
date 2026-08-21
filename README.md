@@ -124,4 +124,3 @@ Bug reports should include the smallest scenario that reproduces the result. Rea
 The project was selected after a bounded overlap review; see [Opportunity and overlap review](docs/research/gap-analysis.md). Popularity cannot be guaranteed, but the repository is designed around a clear problem, a real algorithmic core, reproducible evidence, and a visual result worth sharing.
 
 MIT licensed. See [LICENSE](LICENSE).
-

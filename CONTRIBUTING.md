@@ -19,4 +19,3 @@ Do not add a service, account system, telemetry, AI dependency, or browser frame
 - Deterministic search order for identical input and version.
 
 Pull requests should state the behavior changed, evidence run, and any effect on `no_path` interpretation or search cost.
-

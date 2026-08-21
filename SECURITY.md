@@ -19,4 +19,3 @@ Collision results are planning evidence, not personal-safety, structural, or pro
 ## Reporting a vulnerability
 
 Open a private GitHub security advisory at `https://github.com/KanadeK/sofapilot/security/advisories/new`. Include the smallest reproducer, affected command, expected boundary, and observed impact. Do not include secrets or private floor plans in a public issue.
-

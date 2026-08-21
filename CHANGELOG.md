@@ -15,4 +15,3 @@ All notable changes to SofaPilot are documented here.
 - Cross-platform CI, reproducible packaging, and clean-wheel smoke acceptance.
 
 [0.1.0]: https://github.com/KanadeK/sofapilot/releases/tag/v0.1.0
-
