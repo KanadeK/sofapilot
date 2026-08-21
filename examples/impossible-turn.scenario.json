@@ -1,0 +1,38 @@
+{
+  "goal": {
+    "angle_degrees": 0.0,
+    "x": 850.0,
+    "y": 150.0
+  },
+  "item": {
+    "clearance": 10.0,
+    "depth": 150.0,
+    "name": "Long sectional",
+    "width": 900.0
+  },
+  "name": "Impossible narrow turn",
+  "obstacles": [
+    {
+      "height": 1100.0,
+      "name": "Inside corner",
+      "width": 1100.0,
+      "x": 300.0,
+      "y": 300.0
+    }
+  ],
+  "search": {
+    "angle_step_degrees": 15.0,
+    "max_expanded_states": 100000,
+    "xy_step": 50.0
+  },
+  "start": {
+    "angle_degrees": 90.0,
+    "x": 150.0,
+    "y": 850.0
+  },
+  "units": "cm",
+  "world": {
+    "height": 1400.0,
+    "width": 1400.0
+  }
+}

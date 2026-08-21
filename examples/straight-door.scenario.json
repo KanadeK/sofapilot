@@ -1,0 +1,45 @@
+{
+  "goal": {
+    "angle_degrees": 0.0,
+    "x": 1150.0,
+    "y": 400.0
+  },
+  "item": {
+    "clearance": 10.0,
+    "depth": 180.0,
+    "name": "Two-seat sofa",
+    "width": 400.0
+  },
+  "name": "Straight doorway",
+  "obstacles": [
+    {
+      "height": 275.0,
+      "name": "Upper wall",
+      "width": 100.0,
+      "x": 650.0,
+      "y": 0.0
+    },
+    {
+      "height": 275.0,
+      "name": "Lower wall",
+      "width": 100.0,
+      "x": 650.0,
+      "y": 525.0
+    }
+  ],
+  "search": {
+    "angle_step_degrees": 15.0,
+    "max_expanded_states": 50000,
+    "xy_step": 50.0
+  },
+  "start": {
+    "angle_degrees": 0.0,
+    "x": 250.0,
+    "y": 400.0
+  },
+  "units": "cm",
+  "world": {
+    "height": 800.0,
+    "width": 1400.0
+  }
+}

@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" role="img"
+  aria-label="SofaPilot route for Impossible narrow turn"
+  viewBox="0 0 1400 1400">
+  <style>
+    .world { fill: #f7f2e8; stroke: #171712; stroke-width: 9.545; }
+    [data-layer="obstacles"] rect { fill: #262620; }
+    [data-layer="route"] polyline {
+      fill: none;
+      stroke: #e45c2f;
+      stroke-width: 15.273;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    .pose .item {
+      fill: #54bcae;
+      fill-opacity: .34;
+      stroke: #14756d;
+      stroke-width: 6.364;
+    }
+    .pose.start .item { fill: #f0b44d; stroke: #9b5b06; }
+    .pose .clearance {
+      fill: none;
+      stroke: #14756d;
+      stroke-width: 3.818;
+      stroke-dasharray: 12.727 6.364;
+    }
+    .status {
+      font: 700 58.333px system-ui, sans-serif;
+      fill: #171712;
+      paint-order: stroke;
+      stroke: #f7f2e8;
+      stroke-width: 12.727;
+    }
+  </style>
+  <rect class="world" x="0" y="0" width="1400" height="1400" />
+  <g data-layer="obstacles"><rect x="300" y="300" width="1100" height="1100"><title>Inside corner</title></rect></g>
+  <g data-layer="route"></g>
+  <g data-layer="poses"><g class="pose start" transform="translate(150 850) rotate(90)"><title>Long sectional</title><rect class="clearance" x="-460" y="-85" width="920" height="170" /><rect class="item" x="-450" y="-75" width="900" height="150" /></g><g class="pose" transform="translate(850 150) rotate(0)"><title>Long sectional</title><rect class="clearance" x="-460" y="-85" width="920" height="170" /><rect class="item" x="-450" y="-75" width="900" height="150" /></g></g>
+  <text class="status" x="19.091" y="63.636">NO PATH</text>
+</svg>

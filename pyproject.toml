@@ -11,6 +11,9 @@ license = { file = "LICENSE" }
 authors = [{ name = "KanadeK" }]
 dependencies = []
 
+[project.scripts]
+sofapilot = "sofapilot.cli:entrypoint"
+
 [dependency-groups]
 dev = [
   "build==1.2.2.post1",
@@ -49,4 +52,3 @@ source = ["sofapilot"]
 fail_under = 85
 show_missing = true
 skip_covered = true
-

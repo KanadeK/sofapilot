@@ -113,13 +113,19 @@ def _reconstruct_path(
     return tuple(_state_to_pose(scenario, state) for state in states)
 
 
-def solve(scenario: Scenario) -> SolveResult:
-    """Find a collision-checked path at the scenario's configured resolution."""
+def validate_motion_scenario(scenario: Scenario) -> None:
+    """Validate semantic constraints that require collision geometry."""
 
     if not pose_is_free(scenario, scenario.start):
         raise ScenarioError("start pose collides with an obstacle or world boundary")
     if not pose_is_free(scenario, scenario.goal):
         raise ScenarioError("goal pose collides with an obstacle or world boundary")
+
+
+def solve(scenario: Scenario) -> SolveResult:
+    """Find a collision-checked path at the scenario's configured resolution."""
+
+    validate_motion_scenario(scenario)
 
     start_state = _pose_to_state(scenario, scenario.start)
     goal_state = _pose_to_state(scenario, scenario.goal)

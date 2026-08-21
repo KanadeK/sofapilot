@@ -1,0 +1,38 @@
+{
+  "goal": {
+    "angle_degrees": 0.0,
+    "x": 900.0,
+    "y": 250.0
+  },
+  "item": {
+    "clearance": 10.0,
+    "depth": 150.0,
+    "name": "Three-seat sofa",
+    "width": 400.0
+  },
+  "name": "L-shaped hallway",
+  "obstacles": [
+    {
+      "height": 700.0,
+      "name": "Inside corner",
+      "width": 700.0,
+      "x": 500.0,
+      "y": 500.0
+    }
+  ],
+  "search": {
+    "angle_step_degrees": 15.0,
+    "max_expanded_states": 100000,
+    "xy_step": 50.0
+  },
+  "start": {
+    "angle_degrees": 90.0,
+    "x": 250.0,
+    "y": 900.0
+  },
+  "units": "cm",
+  "world": {
+    "height": 1200.0,
+    "width": 1200.0
+  }
+}

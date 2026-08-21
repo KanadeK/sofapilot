@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" role="img"
+  aria-label="SofaPilot route for L-shaped hallway"
+  viewBox="0 0 1200 1200">
+  <style>
+    .world { fill: #f7f2e8; stroke: #171712; stroke-width: 8.182; }
+    [data-layer="obstacles"] rect { fill: #262620; }
+    [data-layer="route"] polyline {
+      fill: none;
+      stroke: #e45c2f;
+      stroke-width: 13.091;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    .pose .item {
+      fill: #54bcae;
+      fill-opacity: .34;
+      stroke: #14756d;
+      stroke-width: 5.455;
+    }
+    .pose.start .item { fill: #f0b44d; stroke: #9b5b06; }
+    .pose .clearance {
+      fill: none;
+      stroke: #14756d;
+      stroke-width: 3.273;
+      stroke-dasharray: 10.909 5.455;
+    }
+    .status {
+      font: 700 50px system-ui, sans-serif;
+      fill: #171712;
+      paint-order: stroke;
+      stroke: #f7f2e8;
+      stroke-width: 10.909;
+    }
+  </style>
+  <rect class="world" x="0" y="0" width="1200" height="1200" />
+  <g data-layer="obstacles"><rect x="500" y="500" width="700" height="700"><title>Inside corner</title></rect></g>
+  <g data-layer="route"><polyline points="250,900 300,850 350,800 350,750 350,700 350,650 350,600 350,550 350,500 400,450 450,400 500,400 550,350 600,350 650,350 700,350 750,300 800,300 850,250 900,250" /></g>
+  <g data-layer="poses"><g class="pose start" transform="translate(250 900) rotate(90)"><title>Three-seat sofa</title><rect class="clearance" x="-210" y="-85" width="420" height="170" /><rect class="item" x="-200" y="-75" width="400" height="150" /></g><g class="pose" transform="translate(350 800) rotate(90)"><title>Three-seat sofa</title><rect class="clearance" x="-210" y="-85" width="420" height="170" /><rect class="item" x="-200" y="-75" width="400" height="150" /></g><g class="pose" transform="translate(350 700) rotate(90)"><title>Three-seat sofa</title><rect class="clearance" x="-210" y="-85" width="420" height="170" /><rect class="item" x="-200" y="-75" width="400" height="150" /></g><g class="pose" transform="translate(350 600) rotate(105)"><title>Three-seat sofa</title><rect class="clearance" x="-210" y="-85" width="420" height="170" /><rect class="item" x="-200" y="-75" width="400" height="150" /></g><g class="pose" transform="translate(350 500) rotate(135)"><title>Three-seat sofa</title><rect class="clearance" x="-210" y="-85" width="420" height="170" /><rect class="item" x="-200" y="-75" width="400" height="150" /></g><g class="pose" transform="translate(450 400) rotate(165)"><title>Three-seat sofa</title><rect class="clearance" x="-210" y="-85" width="420" height="170" /><rect class="item" x="-200" y="-75" width="400" height="150" /></g><g class="pose" transform="translate(550 350) rotate(165)"><title>Three-seat sofa</title><rect class="clearance" x="-210" y="-85" width="420" height="170" /><rect class="item" x="-200" y="-75" width="400" height="150" /></g><g class="pose" transform="translate(650 350) rotate(165)"><title>Three-seat sofa</title><rect class="clearance" x="-210" y="-85" width="420" height="170" /><rect class="item" x="-200" y="-75" width="400" height="150" /></g><g class="pose" transform="translate(750 300) rotate(0)"><title>Three-seat sofa</title><rect class="clearance" x="-210" y="-85" width="420" height="170" /><rect class="item" x="-200" y="-75" width="400" height="150" /></g><g class="pose" transform="translate(850 250) rotate(0)"><title>Three-seat sofa</title><rect class="clearance" x="-210" y="-85" width="420" height="170" /><rect class="item" x="-200" y="-75" width="400" height="150" /></g><g class="pose" transform="translate(900 250) rotate(0)"><title>Three-seat sofa</title><rect class="clearance" x="-210" y="-85" width="420" height="170" /><rect class="item" x="-200" y="-75" width="400" height="150" /></g></g>
+  <text class="status" x="16.364" y="54.545">FOUND</text>
+</svg>
