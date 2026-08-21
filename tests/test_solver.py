@@ -39,9 +39,7 @@ def l_turn_scenario() -> Scenario:
         item=Item(name="sofa", width=4.0, depth=1.5, clearance=0.1),
         start=Pose(x=2.5, y=9.0, angle_degrees=90.0),
         goal=Pose(x=9.0, y=2.5, angle_degrees=0.0),
-        obstacles=(
-            Obstacle(name="inside corner", x=5.0, y=5.0, width=7.0, height=7.0),
-        ),
+        obstacles=(Obstacle(name="inside corner", x=5.0, y=5.0, width=7.0, height=7.0),),
         search=SearchConfig(
             xy_step=0.5,
             angle_step_degrees=15.0,
@@ -58,9 +56,7 @@ def blocked_scenario() -> Scenario:
         item=Item(name="bench", width=2.0, depth=1.0, clearance=0.1),
         start=Pose(x=2.0, y=3.0, angle_degrees=0.0),
         goal=Pose(x=8.0, y=3.0, angle_degrees=0.0),
-        obstacles=(
-            Obstacle(name="full wall", x=4.5, y=0.0, width=1.0, height=6.0),
-        ),
+        obstacles=(Obstacle(name="full wall", x=4.5, y=0.0, width=1.0, height=6.0),),
         search=SearchConfig(
             xy_step=0.5,
             angle_step_degrees=15.0,
@@ -88,9 +84,7 @@ class SolverTests(unittest.TestCase):
         result = solve(scenario)
 
         self.assertIs(result.status, SolveStatus.FOUND)
-        self.assertTrue(
-            any(pose.angle_degrees not in {0.0, 90.0} for pose in result.path)
-        )
+        self.assertTrue(any(pose.angle_degrees not in {0.0, 90.0} for pose in result.path))
         for start, end in pairwise(result.path):
             self.assertTrue(transition_is_free(scenario, start, end))
 

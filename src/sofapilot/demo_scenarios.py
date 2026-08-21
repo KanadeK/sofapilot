@@ -25,9 +25,7 @@ def demo_scenarios() -> tuple[Scenario, Scenario, Scenario]:
             goal=Pose(x=1150.0, y=400.0, angle_degrees=0.0),
             obstacles=(
                 Obstacle(name="Upper wall", x=650.0, y=0.0, width=100.0, height=275.0),
-                Obstacle(
-                    name="Lower wall", x=650.0, y=525.0, width=100.0, height=275.0
-                ),
+                Obstacle(name="Lower wall", x=650.0, y=525.0, width=100.0, height=275.0),
             ),
             search=SearchConfig(
                 xy_step=50.0,
@@ -80,4 +78,3 @@ def demo_scenarios() -> tuple[Scenario, Scenario, Scenario]:
             ),
         ),
     )
-

@@ -75,9 +75,7 @@ def _demo_command(output_directory: Path) -> int:
         result = solve(scenario)
         scenario_path = output_directory / f"{slug}.scenario.json"
         scenario_path.write_text(
-            json.dumps(
-                scenario_document(scenario), ensure_ascii=False, indent=2, sort_keys=True
-            )
+            json.dumps(scenario_document(scenario), ensure_ascii=False, indent=2, sort_keys=True)
             + "\n",
             encoding="utf-8",
         )
@@ -114,4 +112,3 @@ def entrypoint() -> None:
     """Console-script adapter."""
 
     raise SystemExit(main())
-

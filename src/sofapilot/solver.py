@@ -75,9 +75,7 @@ def _item_radius(scenario: Scenario) -> float:
 
 def _pose_cost(scenario: Scenario, start: Pose, end: Pose) -> float:
     translation = math.hypot(end.x - start.x, end.y - start.y)
-    turn = math.radians(
-        abs(shortest_rectangle_angle_delta(start.angle_degrees, end.angle_degrees))
-    )
+    turn = math.radians(abs(shortest_rectangle_angle_delta(start.angle_degrees, end.angle_degrees)))
     return translation + _item_radius(scenario) * turn
 
 
@@ -164,9 +162,7 @@ def solve(scenario: Scenario) -> SolveResult:
             neighbor_pose = _state_to_pose(scenario, neighbor_state)
             if not transition_is_free(scenario, current_pose, neighbor_pose):
                 continue
-            candidate_cost = current_cost + _pose_cost(
-                scenario, current_pose, neighbor_pose
-            )
+            candidate_cost = current_cost + _pose_cost(scenario, current_pose, neighbor_pose)
             if candidate_cost + _EPSILON >= costs.get(neighbor_state, math.inf):
                 continue
             costs[neighbor_state] = candidate_cost

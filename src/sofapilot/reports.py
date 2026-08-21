@@ -70,9 +70,7 @@ def result_document(scenario: Scenario, result: SolveResult) -> dict[str, object
             "interpretation": interpretation,
             "expanded_states": result.expanded_states,
             "discovered_states": result.discovered_states,
-            "path_cost": (
-                round(result.path_cost, 6) if result.path_cost is not None else None
-            ),
+            "path_cost": (round(result.path_cost, 6) if result.path_cost is not None else None),
             "path": [_pose_document(pose) for pose in result.path],
         },
     }
@@ -81,12 +79,15 @@ def result_document(scenario: Scenario, result: SolveResult) -> dict[str, object
 def render_json(scenario: Scenario, result: SolveResult) -> str:
     """Render stable, human-readable JSON with a trailing newline."""
 
-    return json.dumps(
-        result_document(scenario, result),
-        ensure_ascii=False,
-        indent=2,
-        sort_keys=True,
-    ) + "\n"
+    return (
+        json.dumps(
+            result_document(scenario, result),
+            ensure_ascii=False,
+            indent=2,
+            sort_keys=True,
+        )
+        + "\n"
+    )
 
 
 def _number(value: float) -> str:
@@ -136,9 +137,7 @@ def render_svg(scenario: Scenario, result: SolveResult) -> str:
         _pose_group(scenario, pose, "pose start" if index == 0 else "pose")
         for index, pose in enumerate(sampled_poses)
     )
-    route_markup = (
-        f'<polyline points="{route}" />' if result.status is SolveStatus.FOUND else ""
-    )
+    route_markup = f'<polyline points="{route}" />' if result.status is SolveStatus.FOUND else ""
     label = html.escape(result.status.value.replace("_", " ").upper())
     return f"""<svg xmlns="http://www.w3.org/2000/svg" role="img"
   aria-label="SofaPilot route for {html.escape(scenario.name, quote=True)}"
@@ -163,7 +162,7 @@ def render_svg(scenario: Scenario, result: SolveResult) -> str:
     .pose .clearance {{
       fill: none;
       stroke: #14756d;
-      stroke-width: {_number(stroke * .6)};
+      stroke-width: {_number(stroke * 0.6)};
       stroke-dasharray: {_number(stroke * 2)} {_number(stroke)};
     }}
     .status {{

@@ -11,9 +11,7 @@ def valid_mapping() -> dict[str, object]:
         "item": {"name": "sofa", "width": 4, "depth": 2, "clearance": 0.1},
         "start": {"x": 3, "y": 4, "angle_degrees": 0},
         "goal": {"x": 7, "y": 4, "angle_degrees": 0},
-        "obstacles": [
-            {"name": "column", "x": 4.5, "y": 0, "width": 1, "height": 2}
-        ],
+        "obstacles": [{"name": "column", "x": 4.5, "y": 0, "width": 1, "height": 2}],
         "search": {
             "xy_step": 0.5,
             "angle_step_degrees": 15,
@@ -39,29 +37,21 @@ class ScenarioParsingTests(unittest.TestCase):
             "max_expanded_states": 50_000,
         }
 
-        with self.assertRaisesRegex(
-            ScenarioError, "search.angle_step_degrees must divide 180"
-        ):
+        with self.assertRaisesRegex(ScenarioError, "search.angle_step_degrees must divide 180"):
             scenario_from_mapping(data)
 
     def test_start_must_align_to_spatial_grid(self) -> None:
         data = valid_mapping()
         data["start"] = {"x": 3.1, "y": 4, "angle_degrees": 0}
 
-        with self.assertRaisesRegex(
-            ScenarioError, "start.x must align to search.xy_step"
-        ):
+        with self.assertRaisesRegex(ScenarioError, "start.x must align to search.xy_step"):
             scenario_from_mapping(data)
 
     def test_obstacle_must_stay_inside_world(self) -> None:
         data = valid_mapping()
-        data["obstacles"] = [
-            {"name": "outside", "x": 9.5, "y": 0, "width": 1, "height": 2}
-        ]
+        data["obstacles"] = [{"name": "outside", "x": 9.5, "y": 0, "width": 1, "height": 2}]
 
-        with self.assertRaisesRegex(
-            ScenarioError, r"obstacles\[0\] must stay inside world"
-        ):
+        with self.assertRaisesRegex(ScenarioError, r"obstacles\[0\] must stay inside world"):
             scenario_from_mapping(data)
 
     def test_booleans_are_not_accepted_as_numbers(self) -> None:
@@ -69,6 +59,30 @@ class ScenarioParsingTests(unittest.TestCase):
         data["world"] = {"width": True, "height": 8}
 
         with self.assertRaisesRegex(ScenarioError, "world.width must be a number"):
+            scenario_from_mapping(data)
+
+    def test_external_search_budget_has_a_hard_upper_bound(self) -> None:
+        data = valid_mapping()
+        data["search"] = {
+            "xy_step": 0.5,
+            "angle_step_degrees": 15,
+            "max_expanded_states": 500_001,
+        }
+
+        with self.assertRaisesRegex(
+            ScenarioError, "search.max_expanded_states must be at most 500000"
+        ):
+            scenario_from_mapping(data)
+
+    def test_external_grid_size_has_a_hard_upper_bound(self) -> None:
+        data = valid_mapping()
+        data["search"] = {
+            "xy_step": 0.001,
+            "angle_step_degrees": 1,
+            "max_expanded_states": 50_000,
+        }
+
+        with self.assertRaisesRegex(ScenarioError, "search grid exceeds 2000000 states"):
             scenario_from_mapping(data)
 
 

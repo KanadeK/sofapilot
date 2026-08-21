@@ -47,22 +47,14 @@ class OrientedRectangleTests(unittest.TestCase):
 
 class CollisionTests(unittest.TestCase):
     def test_contact_with_obstacle_is_collision(self) -> None:
-        scenario = scenario_with(
-            Obstacle(name="wall", x=5.0, y=2.0, width=1.0, height=4.0)
-        )
+        scenario = scenario_with(Obstacle(name="wall", x=5.0, y=2.0, width=1.0, height=4.0))
 
-        self.assertFalse(
-            pose_is_free(scenario, Pose(x=3.0, y=4.0, angle_degrees=0.0))
-        )
+        self.assertFalse(pose_is_free(scenario, Pose(x=3.0, y=4.0, angle_degrees=0.0)))
 
     def test_clear_pose_stays_free(self) -> None:
-        scenario = scenario_with(
-            Obstacle(name="wall", x=6.0, y=2.0, width=1.0, height=4.0)
-        )
+        scenario = scenario_with(Obstacle(name="wall", x=6.0, y=2.0, width=1.0, height=4.0))
 
-        self.assertTrue(
-            pose_is_free(scenario, Pose(x=3.0, y=4.0, angle_degrees=0.0))
-        )
+        self.assertTrue(pose_is_free(scenario, Pose(x=3.0, y=4.0, angle_degrees=0.0)))
 
     def test_clearance_envelope_can_create_collision(self) -> None:
         obstacle = Obstacle(name="wall", x=5.4, y=2.0, width=1.0, height=4.0)
@@ -83,9 +75,7 @@ class CollisionTests(unittest.TestCase):
     def test_rotated_item_must_stay_inside_world(self) -> None:
         scenario = scenario_with()
 
-        self.assertFalse(
-            pose_is_free(scenario, Pose(x=1.0, y=1.0, angle_degrees=45.0))
-        )
+        self.assertFalse(pose_is_free(scenario, Pose(x=1.0, y=1.0, angle_degrees=45.0)))
 
     def test_transition_sampling_prevents_tunneling(self) -> None:
         scenario = Scenario(
@@ -95,9 +85,7 @@ class CollisionTests(unittest.TestCase):
             item=Item(name="box", width=0.5, depth=0.5, clearance=0.0),
             start=Pose(x=2.0, y=2.0, angle_degrees=0.0),
             goal=Pose(x=4.0, y=2.0, angle_degrees=0.0),
-            obstacles=(
-                Obstacle(name="thin wall", x=2.9, y=0.0, width=0.2, height=4.0),
-            ),
+            obstacles=(Obstacle(name="thin wall", x=2.9, y=0.0, width=0.2, height=4.0),),
             search=SearchConfig(
                 xy_step=2.0,
                 angle_step_degrees=15.0,
@@ -112,4 +100,3 @@ class CollisionTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
-

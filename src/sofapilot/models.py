@@ -9,6 +9,9 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
 
+MAX_EXPANDED_STATES = 500_000
+MAX_GRID_STATES = 2_000_000
+
 
 class ScenarioError(ValueError):
     """Raised when external scenario data violates the v0.1 contract."""
@@ -145,15 +148,22 @@ def scenario_from_mapping(value: object) -> Scenario:
         raise ScenarioError("search.max_expanded_states must be an integer")
     if max_expanded <= 0:
         raise ScenarioError("search.max_expanded_states must be greater than zero")
+    if max_expanded > MAX_EXPANDED_STATES:
+        raise ScenarioError(f"search.max_expanded_states must be at most {MAX_EXPANDED_STATES}")
     search = SearchConfig(
         xy_step=_positive(search_data, "xy_step", "search"),
-        angle_step_degrees=_positive(
-            search_data, "angle_step_degrees", "search"
-        ),
+        angle_step_degrees=_positive(search_data, "angle_step_degrees", "search"),
         max_expanded_states=max_expanded,
     )
     if not _is_aligned(180.0, search.angle_step_degrees):
         raise ScenarioError("search.angle_step_degrees must divide 180")
+    grid_states = (
+        (math.floor(world.width / search.xy_step) + 1)
+        * (math.floor(world.height / search.xy_step) + 1)
+        * round(180.0 / search.angle_step_degrees)
+    )
+    if grid_states > MAX_GRID_STATES:
+        raise ScenarioError(f"search grid exceeds {MAX_GRID_STATES} states")
 
     start = _pose(_mapping(_required(root, "start", "scenario"), "start"), "start")
     goal = _pose(_mapping(_required(root, "goal", "scenario"), "goal"), "goal")
@@ -162,14 +172,10 @@ def scenario_from_mapping(value: object) -> Scenario:
             if not _is_aligned(coordinate_value, search.xy_step):
                 raise ScenarioError(f"{label}.{coordinate} must align to search.xy_step")
         if not _is_aligned(pose.angle_degrees, search.angle_step_degrees):
-            raise ScenarioError(
-                f"{label}.angle_degrees must align to search.angle_step_degrees"
-            )
+            raise ScenarioError(f"{label}.angle_degrees must align to search.angle_step_degrees")
 
     obstacles_value = _required(root, "obstacles", "scenario")
-    if isinstance(obstacles_value, str | bytes) or not isinstance(
-        obstacles_value, Sequence
-    ):
+    if isinstance(obstacles_value, str | bytes) or not isinstance(obstacles_value, Sequence):
         raise ScenarioError("scenario.obstacles must be an array")
     obstacles: list[Obstacle] = []
     for index, raw_obstacle in enumerate(obstacles_value):
@@ -182,10 +188,7 @@ def scenario_from_mapping(value: object) -> Scenario:
             width=_positive(data, "width", path),
             height=_positive(data, "height", path),
         )
-        if (
-            obstacle.x + obstacle.width > world.width
-            or obstacle.y + obstacle.height > world.height
-        ):
+        if obstacle.x + obstacle.width > world.width or obstacle.y + obstacle.height > world.height:
             raise ScenarioError(f"{path} must stay inside world")
         obstacles.append(obstacle)
 

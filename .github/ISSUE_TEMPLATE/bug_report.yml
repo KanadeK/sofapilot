@@ -1,0 +1,35 @@
+name: Bug report
+description: Report a reproducible solver, CLI, or report problem.
+title: "bug: "
+labels: [bug]
+body:
+  - type: textarea
+    id: scenario
+    attributes:
+      label: Minimal scenario
+      description: Paste the smallest non-private JSON scenario or link to a public file.
+      render: json
+    validations:
+      required: true
+  - type: textarea
+    id: command
+    attributes:
+      label: Command and output
+      description: Include the exact command, exit code, and complete diagnostic.
+      render: shell
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: SofaPilot version
+      placeholder: "0.1.0"
+    validations:
+      required: true
+

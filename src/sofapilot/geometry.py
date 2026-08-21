@@ -99,13 +99,9 @@ def transition_is_free(scenario: Scenario, start: Pose, end: Pose) -> bool:
     """Sample a search edge finely enough to catch between-state collisions."""
 
     distance = math.hypot(end.x - start.x, end.y - start.y)
-    angle_delta = shortest_rectangle_angle_delta(
-        start.angle_degrees, end.angle_degrees
-    )
+    angle_delta = shortest_rectangle_angle_delta(start.angle_degrees, end.angle_degrees)
     translation_samples = math.ceil(distance / (scenario.search.xy_step / 2))
-    rotation_samples = math.ceil(
-        abs(angle_delta) / (scenario.search.angle_step_degrees / 2)
-    )
+    rotation_samples = math.ceil(abs(angle_delta) / (scenario.search.angle_step_degrees / 2))
     sample_count = max(1, translation_samples, rotation_samples)
     for index in range(sample_count + 1):
         fraction = index / sample_count
