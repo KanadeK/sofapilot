@@ -1,0 +1,52 @@
+[build-system]
+requires = ["hatchling==1.27.0"]
+build-backend = "hatchling.build"
+
+[project]
+name = "sofapilot"
+version = "0.1.0"
+description = "Find collision-checked paths for moving rectangular furniture through floor plans."
+requires-python = ">=3.11"
+license = { file = "LICENSE" }
+authors = [{ name = "KanadeK" }]
+dependencies = []
+
+[dependency-groups]
+dev = [
+  "build==1.2.2.post1",
+  "mypy==1.17.1",
+  "pytest==9.0.3",
+  "pytest-cov==6.2.1",
+  "ruff==0.12.7",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/sofapilot"]
+
+[tool.ruff]
+target-version = "py311"
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM", "RUF", "PTH", "S", "C4", "PIE"]
+ignore = ["S101"]
+
+[tool.mypy]
+python_version = "3.11"
+strict = true
+mypy_path = "src"
+packages = ["sofapilot"]
+
+[tool.pytest.ini_options]
+addopts = "-ra --strict-config --strict-markers -p no:cacheprovider"
+testpaths = ["tests"]
+
+[tool.coverage.run]
+branch = true
+source = ["sofapilot"]
+
+[tool.coverage.report]
+fail_under = 85
+show_missing = true
+skip_covered = true
+
