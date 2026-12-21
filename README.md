@@ -3,7 +3,7 @@
 **Plan the turn before moving day.**
 
 [![CI](https://github.com/KanadeK/sofapilot/actions/workflows/ci.yml/badge.svg)](https://github.com/KanadeK/sofapilot/actions/workflows/ci.yml)
-[![MIT License](https://img.shields.io/badge/license-MIT-171712.svg)](LICENSE)
+[![License: MITNC-1.0](https://img.shields.io/badge/License-MITNC--1.0-red.svg)](LICENSE)
 [![Python 3.11–3.14](https://img.shields.io/badge/python-3.11%E2%80%933.14-14756d.svg)](pyproject.toml)
 
 ![SofaPilot solving an L-shaped hallway](examples/l-turn.report.svg)
